@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #06080f;
+  --bg-card: #0d1117;
+  --bg-card-hover: #131a24;
+  --border-default: #1b2433;
+  --border-active: #2d3d52;
+  --text-primary: #e2e8f0;
+  --text-secondary: #8896a8;
+  --text-dim: #4a5568;
+  --signal-strong: #22c55e;
+  --signal-hold: #eab308;
+  --signal-trim: #f97316;
+  --signal-exit: #ef4444;
+  --accent-blue: #3b82f6;
+  --accent-cyan: #06b6d4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-active);
+}
+
+/* Score bar animation */
+@keyframes fillBar {
+  from { width: 0; }
+}
+
+.score-bar {
+  animation: fillBar 0.8s ease-out forwards;
+}
+
+/* Glow effect for signals */
+.glow-strong { box-shadow: 0 0 20px rgba(34, 197, 94, 0.15); }
+.glow-hold { box-shadow: 0 0 20px rgba(234, 179, 8, 0.12); }
+.glow-trim { box-shadow: 0 0 20px rgba(249, 115, 22, 0.12); }
+.glow-exit { box-shadow: 0 0 20px rgba(239, 68, 68, 0.15); }
+
+/* Pulse for scan button */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(6, 182, 212, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(6, 182, 212, 0.5); }
+}
+
+.scan-btn:hover {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* Loading shimmer */
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, var(--bg-card) 0%, var(--bg-card-hover) 50%, var(--bg-card) 100%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Fade in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fadeUp 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+/* Correlation heatmap cell */
+.corr-cell {
+  transition: transform 0.15s ease;
+}
+.corr-cell:hover {
+  transform: scale(1.08);
+  z-index: 10;
+}
